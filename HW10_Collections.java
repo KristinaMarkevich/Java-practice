@@ -138,3 +138,68 @@
         System.out.println("Students over 20 years: " + count);
         System.out.println("Average age: " + sumAge / classB.size());
 
+
+//🟡 Задание 7. Оценки учеников
+//
+//        Создайте Map<String, Integer>, где ключ это имя ученика, а значение его балл (4-5 учеников, баллы разные). Затем:
+//
+//        Через for-each по keySet() выведите строки вида Аня: 90.
+//        Через for-each по values() посчитайте сумму баллов и средний балл.
+//        Найдите наибольший балл (через values()).
+
+    Map<String, Integer> students = new HashMap<>();
+    students.put("Lily", 8);
+    students.put("Hil", 3);
+    students.put("Closy", 5);
+    students.put("Poly", 6);
+    students.put("Krissy", 10);
+
+    for(String name : students.keySet()){
+        int score = students.get(name);
+        System.out.println("Name: " + name + ", score: " + score);
+    }
+
+    int sum = 0;
+    int max = 0;
+    for(int score : students.values()){
+        sum += score;
+        if(max < score){
+            max = score;
+        }
+    }
+
+    System.out.println("Sum: " + sum + ", average score: " + (double)(sum / students.size()) + ", max score: " + max);
+
+//🔴 Задание 8. Подсчёт слов
+//
+//        Дан список слов:
+
+        List<String> words = new ArrayList<>();
+        words.add("кот");
+        words.add("пёс");
+        words.add("кот");
+        words.add("лиса");
+        words.add("кот");
+        words.add("пёс");
+
+//        Нужно посчитать, сколько раз каждое слово встречается, и записать это в Map<String, Integer> (слово -> количество).
+//                В конце выведите результат через keySet() в виде кот: 3.
+
+        Map<String, Integer> amount = new HashMap<>();
+
+        int n = 1;
+        for(String word : words) {
+            if (amount.containsKey(word)) {
+                amount.put(word, (amount.get(word) + 1));
+            } else {
+                amount.put(word, n);
+            }
+        }
+
+
+            for(String key : amount.keySet()){
+                int am = amount.get(key);
+                System.out.println(key + ":" + am);
+            }
+
+
